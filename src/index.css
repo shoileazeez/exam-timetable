@@ -1,0 +1,319 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces: light institutional paper */
+    --background: 40 22% 97%;
+    --foreground: 215 28% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 13%;
+    --primary: 212 44% 20%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 40 16% 93%;
+    --secondary-foreground: 215 28% 13%;
+    --muted: 40 16% 94%;
+    --muted-foreground: 215 12% 40%;
+    --accent: 34 52% 92%;
+    --accent-foreground: 28 45% 24%;
+    --destructive: 358 55% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 12% 85%;
+    --input: 40 12% 80%;
+    --ring: 212 44% 32%;
+    --radius: 0.375rem;
+
+    /* Portal chrome */
+    --portal-shell: 210 20% 11%;
+    --portal-shell-raised: 210 18% 16%;
+    --portal-shell-line: 210 13% 23%;
+    --portal-shell-ink: 40 16% 90%;
+    --portal-shell-muted: 210 9% 60%;
+    --portal-accent: 212 44% 26%;
+    --portal-accent-soft: 212 40% 95%;
+    --portal-brass: 32 55% 38%;
+    --portal-rule: 40 12% 82%;
+
+    /* Publication status */
+    --status-published: 154 42% 25%;
+    --status-published-soft: 152 34% 94%;
+    --status-pending: 32 68% 31%;
+    --status-pending-soft: 36 78% 94%;
+    --status-rejected: 358 55% 40%;
+    --status-rejected-soft: 358 60% 96%;
+    --status-draft: 215 10% 38%;
+    --status-draft-soft: 215 14% 94%;
+
+    /* Type: IBM Plex Sans for the interface, IBM Plex Mono for codes and figures */
+    --font-heading: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* shadcn sidebar tokens mapped to the portal shell */
+    --sidebar-background: 210 20% 11%;
+    --sidebar-foreground: 40 16% 90%;
+    --sidebar-primary: 212 44% 26%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 18% 16%;
+    --sidebar-accent-foreground: 40 16% 90%;
+    --sidebar-border: 210 13% 23%;
+    --sidebar-ring: 212 44% 32%;
+
+    --chart-1: 212 44% 32%;
+    --chart-2: 154 42% 30%;
+    --chart-3: 32 55% 42%;
+    --chart-4: 215 12% 45%;
+    --chart-5: 358 55% 45%;
+
+    color-scheme: light;
+  }
+
+  /* Dark: clean slate and charcoal, never pure black or neon. */
+  .dark {
+    --background: 216 20% 9%;
+    --foreground: 213 20% 91%;
+    --card: 216 18% 12%;
+    --card-foreground: 213 20% 91%;
+    --popover: 216 18% 12%;
+    --popover-foreground: 213 20% 91%;
+    --primary: 212 22% 90%;
+    --primary-foreground: 216 24% 10%;
+    --secondary: 216 15% 17%;
+    --secondary-foreground: 213 20% 91%;
+    --muted: 216 15% 16%;
+    --muted-foreground: 214 12% 64%;
+    --accent: 212 30% 20%;
+    --accent-foreground: 212 30% 90%;
+    --destructive: 358 62% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 14% 21%;
+    --input: 216 14% 26%;
+    --ring: 212 55% 62%;
+
+    --portal-shell: 216 22% 7%;
+    --portal-shell-raised: 216 18% 12%;
+    --portal-shell-line: 216 13% 19%;
+    --portal-shell-ink: 213 18% 88%;
+    --portal-shell-muted: 214 10% 58%;
+    --portal-accent: 212 60% 70%;
+    --portal-accent-soft: 212 32% 19%;
+    --portal-brass: 36 58% 64%;
+    --portal-rule: 216 14% 21%;
+
+    --status-published: 152 42% 58%;
+    --status-published-soft: 154 30% 15%;
+    --status-pending: 34 72% 62%;
+    --status-pending-soft: 32 38% 16%;
+    --status-rejected: 358 68% 66%;
+    --status-rejected-soft: 358 38% 17%;
+    --status-draft: 214 12% 64%;
+    --status-draft-soft: 216 14% 18%;
+
+    --sidebar-background: 216 22% 7%;
+    --sidebar-foreground: 213 18% 88%;
+    --sidebar-primary: 212 60% 70%;
+    --sidebar-primary-foreground: 216 24% 10%;
+    --sidebar-accent: 216 18% 12%;
+    --sidebar-accent-foreground: 213 18% 88%;
+    --sidebar-border: 216 13% 19%;
+    --sidebar-ring: 212 55% 62%;
+
+    --chart-1: 212 55% 62%;
+    --chart-2: 152 42% 55%;
+    --chart-3: 36 60% 60%;
+    --chart-4: 214 12% 55%;
+    --chart-5: 358 62% 62%;
+
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: clip;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "cv05" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold;
+    letter-spacing: -0.012em;
+    line-height: 1.25;
+  }
+
+  ::selection {
+    background: hsl(var(--portal-accent) / 0.16);
+  }
+}
+
+@layer utilities {
+  /* Numbers that must line up in columns: dates, times, durations, counts. */
+  .numeric {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  /* Printing always uses the crisp light paper palette, whatever the UI theme. */
+  :root,
+  .dark {
+    --background: 40 22% 97%;
+    --foreground: 215 28% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 13%;
+    --primary: 212 44% 20%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 40 16% 93%;
+    --secondary-foreground: 215 28% 13%;
+    --muted: 40 16% 94%;
+    --muted-foreground: 215 12% 40%;
+    --accent: 34 52% 92%;
+    --accent-foreground: 28 45% 24%;
+    --destructive: 358 55% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 12% 85%;
+    --input: 40 12% 80%;
+    --ring: 212 44% 32%;
+    --portal-accent: 212 44% 26%;
+    --portal-accent-soft: 212 40% 95%;
+    --portal-brass: 32 55% 38%;
+    --portal-rule: 40 12% 82%;
+    --status-published: 154 42% 25%;
+    --status-published-soft: 152 34% 94%;
+    --status-pending: 32 68% 31%;
+    --status-pending-soft: 36 78% 94%;
+    --status-rejected: 358 55% 40%;
+    --status-rejected-soft: 358 60% 96%;
+    --status-draft: 215 10% 38%;
+    --status-draft-soft: 215 14% 94%;
+    color-scheme: light;
+  }
+
+  .no-print,
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* Responsive tables always print as the full desktop table. */
+  [data-view="table"] {
+    display: block !important;
+  }
+
+  [data-view="cards"] {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #101418 !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+  }
+
+  .print-reset {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-flat {
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  thead th {
+    position: static !important;
+    background: #ffffff !important;
+    border-bottom: 1pt solid #101418 !important;
+    color: #101418 !important;
+  }
+
+  tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-signoff {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  tbody td {
+    border-bottom: 0.4pt solid #c8c8c8 !important;
+    color: #101418 !important;
+  }
+
+  a,
+  a:visited {
+    color: #101418 !important;
+    text-decoration: none !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}
