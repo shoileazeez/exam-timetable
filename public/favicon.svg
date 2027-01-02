@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Northfield University">
+  <rect width="64" height="64" rx="12" fill="#1c3149"/>
+  <g transform="translate(8 4)" fill="none" stroke="#f5f1e8">
+    <path d="M24 2.5 43 8v17.5c0 12.4-7.9 21.6-19 27.5C12.9 47.1 5 37.9 5 25.5V8L24 2.5Z" stroke-width="2.4"/>
+    <path d="M24 7.5 38.5 11.6v13.6c0 10-6.1 17.6-14.5 22.4-8.4-4.8-14.5-12.4-14.5-22.4V11.6L24 7.5Z" stroke-width="1.2" opacity="0.5"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#f5f1e8" stroke="none">NU</text>
+    <path d="M14.5 31h19" stroke-width="1.4" opacity="0.8"/>
+    <path d="M17 34.5v5M21 34.5v5M25 34.5v5M29 34.5v5M33 34.5v5" stroke-width="1.4" opacity="0.7"/>
+  </g>
+</svg>
